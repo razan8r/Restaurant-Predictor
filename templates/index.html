@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Home · Restaurant Satisfaction Predictor{% endblock %}
+{% block subtitle %}Predict customer satisfaction based on restaurant ratings.{% endblock %}
+{% block main_class %}info-page{% endblock %}
+
+{% block content %}
+
+        <section>
+            <h2>About Our Project</h2>
+
+            <p>
+                This website helps users estimate customer satisfaction
+                based on food quality, service quality, cleanliness,
+                and waiting time.
+            </p>
+
+            <img src="{{ url_for('static',filename='images/restaurant.jpg') }}"
+                 alt="Restaurant dining area"
+                 width="400">
+        </section>
+
+        <section>
+            <h2>Restaurant Information</h2>
+
+            <form method="POST" action="{{ url_for('home') }}" novalidate>
+
+                <label for="restaurantName">Restaurant Name:</label>
+                <input type="text" id="restaurantName" name="restaurantName">
+                <br><br>
+
+                <label for="foodQuality">Food Quality (1-5):</label>
+                <input type="number" id="foodQuality" name="foodQuality" min="1" max="5">
+                <br><br>
+
+                <label for="serviceQuality">Service Quality (1-5):</label>
+                <input type="number" id="serviceQuality" name="serviceQuality" min="1" max="5">
+                <br><br>
+
+                <label for="cleanliness">Cleanliness (1-5):</label>
+                <input type="number" id="cleanliness" name="cleanliness" min="1" max="5">
+                <br><br>
+
+                <label for="waitingTime">Waiting Time (minutes):</label>
+                <input type="number" id="waitingTime" name="waitingTime" min="0">
+                <br><br>
+
+                <button type="submit" id="predictButton">
+                    Predict Satisfaction
+                </button>
+
+            </form>
+
+            <h2>Prediction Result</h2>
+
+            {% if error_message %}
+                <p id="errorMessage" style="color: red; font-weight: bold;">
+                    {{ error_message }}
+                </p>
+            {% endif %}
+
+            <p id="predictionResult">
+                {{ prediction_result if prediction_result else "Your result will appear here." }}
+            </p>
+
+        </section>
+
+        <section>
+            <h2>How It Works</h2>
+
+            <ol>
+                <li>Enter the restaurant name.</li>
+                <li>Rate the food quality from 1 to 5.</li>
+                <li>Rate the service quality from 1 to 5.</li>
+                <li>Rate the cleanliness from 1 to 5.</li>
+                <li>Enter the waiting time in minutes.</li>
+                <li>Click Predict Satisfaction to see the result.</li>
+            </ol>
+
+        </section>
+
+        <section>
+            <h2>Saved Restaurant Records</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                    <th>Restaurant</th>
+                    <th>Food</th>
+                    <th>Service</th>
+                    <th>Cleanliness</th>
+                    <th>Waiting Time</th>
+                    <th>Satisfaction</th>
+                    </tr>
+                </thead>
+                <tbody>
+                   {% for restaurant in restaurants %}
+                      <tr>
+                          <td>{{ restaurant.restaurant_name }}</td>
+                          <td>{{ restaurant.food_quality }}</td>
+                          <td>{{ restaurant.service_quality }}</td>
+                          <td>{{ restaurant.cleanliness }}</td>
+                          <td>{{ restaurant.waiting_time }}</td>
+                          <td>{{ restaurant.satisfaction }}</td>
+                     </tr>
+                 {% endfor %}
+             </tbody>
+            </table>
+
+            <p>
+              Restaurant information, customer ratings, waiting times,
+              and predicted satisfaction results are stored in the SQLite database.
+           </p>
+
+        </section>
+
+{% endblock %}

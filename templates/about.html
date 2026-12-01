@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}About · Restaurant Satisfaction Predictor{% endblock %}
+{% block subtitle %}Learn more about our project.{% endblock %}
+{% block main_class %}info-page{% endblock %}
+
+{% block content %}
+
+        <article class="info-card">
+            <h2>Problem Statement</h2>
+            <p>
+                Choosing a restaurant can be difficult when customers do not know what to expect. Food quality, service, cleanliness, and waiting time can affect their experience.
+            </p>
+        </article>
+
+        <section class="info-card">
+            <h2>Target Users</h2>
+            <p>
+                This project is for people who want to understand restaurant satisfaction before choosing a place to eat.
+            </p>
+        </section>
+
+        <section class="info-card">
+            <h2>Project Objective</h2>
+            <p>
+              Our goal is to predict customer satisfaction using a trained machine learning model and store restaurant information and prediction results in a database.
+            </p>
+        </section>
+
+        <section class="info-card">
+            <h2>Inputs Used by the Application</h2>
+            <p>The user enters the following information:</p>
+
+            <ul>
+                <li>Restaurant name</li>
+                <li>Food quality rating from 1 to 5</li>
+                <li>Service quality rating from 1 to 5</li>
+                <li>Cleanliness rating from 1 to 5</li>
+                <li>Waiting time in minutes</li>
+            </ul>
+        </section>
+
+        <section class="info-card">
+            <h2>Expected Output</h2>
+            <p>
+               The application uses a trained Logistic Regression model to predict customer satisfaction as High, Medium, or Low. The model was trained using synthetic restaurant data. Restaurant information and prediction results are stored in an SQLite database.
+            </p>
+        </section>
+
+        <section class="info-card">
+            <h2>Future Development</h2>
+            <p>
+             In the future, real restaurant data can be collected to improve the machine learning model. Additional features can also be added to analyze customer satisfaction and improve prediction accuracy.
+            </p>
+        </section>
+
+        <section class="info-card">
+            <h2>Group Members and University IDs</h2>
+
+            <ul>
+                <li>Habiba Sulaiman Al-Juhani - ID: 4452927</li>
+                <li>Majd Saad Al-Amri - ID: 4450091</li>
+                <li>Renad Mahal Almatrafi - ID: 4451376</li>
+                <li>Rahaf Mohammad Alhazmi - ID: 4451307</li>
+                <li>Razan Ayed Alrefaei - ID: 4453316</li>
+                <li>Samar Abdulhamid Almatrafi - ID: 4456958</li>
+            </ul>
+        </section>
+
+        <section class="info-card">
+            <h2>Team Contribution</h2>
+
+            <ul>
+                <li>Habiba Sulaiman Al-Juhani: Home page development.</li>
+                <li>Majd Saad Al-Amri: About page development.</li>
+                <li>Renad Mahal Almatrafi: CSS design.</li>
+                <li>Rahaf Mohammad Alhazmi: CSS design.</li>
+                <li>Razan Ayed Alrefaei: part of the JavaScript and checked the HTML.</li>
+                <li>Samar Abdulhamid Almatrafi: JavaScript interaction.</li>
+            </ul>
+        </section>
+
+   {% endblock %}
